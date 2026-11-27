@@ -1,0 +1,48 @@
+trigger:
+  branches:
+    include:
+      - main
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+variables:
+  pythonVersion: '3.12'
+
+stages:
+  - stage: BuildAndTest
+    displayName: 'Build, Lint & Unit Test'
+    jobs:
+      - job: ValidateCodebase
+        displayName: 'Run Python CI Checks'
+        steps:
+          - task: UsePythonVersion@0
+            inputs:
+              versionSpec: '$(pythonVersion)'
+            displayName: 'Use Python $(pythonVersion)'
+
+          - script: |
+              python -m pip install --upgrade pip
+              pip install -r requirements.txt
+            displayName: 'Install dependencies'
+
+          - script: |
+              flake8 app tests --max-line-length=100
+            displayName: 'Run Flake8 linter'
+
+          - script: |
+              pytest --junitxml=junit/test-results.xml
+            displayName: 'Run Pytest unit tests'
+
+          - task: PublishTestResults@2
+            condition: succeededOrFailed()
+            inputs:
+              testResultsFiles: '**/test-*.xml'
+              testRunTitle: 'Python $(pythonVersion) Unit Tests'
+            displayName: 'Publish JUnit test results'
+
+          - task: PublishBuildArtifacts@1
+            inputs:
+              PathtoPublish: '$(Build.SourcesDirectory)/app'
+              ArtifactName: 'service-drop'
+            displayName: 'Publish build artifact'
