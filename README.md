@@ -18,15 +18,15 @@ This project demonstrates end-to-end Software Development Lifecycle (SDLC) autom
 
 ## Troubleshooting Log
 * **CI Test Discovery (`exit code 2`):** Initial `pytest` execution failed with `ModuleNotFoundError: No module named 'app'` because the workspace root was not in `sys.path`. Resolved by setting `PYTHONPATH=. pytest -v` in the CI workflow.
-* **Organization Billing Constraint:** Creating a brand-new Azure DevOps organization (`://azure.com`) required linking an active Azure billing subscription. Resolved by authoring the full multi-stage `azure-pipelines.yml` specification in source control alongside an executable CI workflow (`.github/workflows/ci.yml`) and Agile issue board so every pipeline stage and work item executes publicly with zero billing barriers.
+* **Organization Billing Constraint:** Creating a brand-new Azure DevOps organization (`dev.azure.com`) required linking an active Azure billing subscription. Resolved by authoring the full multi-stage `azure-pipelines.yml` specification in source control alongside an executable CI workflow (`.github/workflows/ci.yml`) and Agile issue board so every pipeline stage and work item executes publicly with zero billing barriers.
 
 ## Visual Verification
 
 ### 1. Agile Work Items & Issue Tracking
-![Agile Work Items](https://githubusercontent.com)
+![Agile Work Items](screenshots/01-devops-evidence.jpg)
 
 ### 2. Successful CI Pipeline Execution
-![CI Pipeline Run](https://githubusercontent.com)
+![CI Pipeline Run](screenshots/02-devops-evidence.jpg)
 
 ### 3. Repository Structure & Azure Pipelines Manifest
-![Repository Structure](https://githubusercontent.com)
+![Repository Structure](screenshots/03-devops-evidence.jpg)
